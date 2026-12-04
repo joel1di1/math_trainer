@@ -327,7 +327,7 @@ GEM
     rubocop-capybara (3.1.0)
       lint_roller (~> 1.1)
       rubocop (~> 1.89)
-    rubocop-discourse (4.0.0)
+    rubocop-discourse (4.1.0)
       activesupport (>= 6.1)
       lint_roller (>= 1.1.0)
       rubocop (>= 1.82.0)
