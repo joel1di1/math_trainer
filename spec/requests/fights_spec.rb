@@ -45,6 +45,20 @@ RSpec.describe '/fights' do
     end
   end
 
+  describe 'PATCH /fights/:id/answer' do
+    it 'ignores a stale answer after the opponent is defeated' do
+      fight = create(:fight, user: user, remaining_opponent_health: 0)
+      answer = create(:answer, user: user)
+      fight.answers << answer
+
+      expect do
+        patch answer_fight_path(answer), params: { fight_id: fight.id, fight: { text: '4' } }
+      end.not_to change { answer.reload.text }
+
+      expect(response).to redirect_to(play_fight_path(fight))
+    end
+  end
+
   describe 'POST /fights' do
     context 'with valid parameters' do
       it 'creates a new Fight' do
