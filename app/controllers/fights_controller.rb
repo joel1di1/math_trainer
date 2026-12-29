@@ -86,6 +86,10 @@ class FightsController < ApplicationController
 
   def answer
     @fight = Fight.find(params[:fight_id])
+    if @fight.remaining_opponent_health <= 0 || @fight.remaining_player_health <= 0
+      return redirect_to play_fight_path(@fight)
+    end
+
     @answer = Answer.find(params[:id])
 
     if params[:fight][:text].blank?

@@ -119,8 +119,8 @@ function death(divPlayer) {
   divPlayer.style.backgroundPosition = '-1134px';
 }
 
-play('Idle', divPlayer1);
-play('Idle', divPlayer2);
+applyMove(moves['Idle'], divPlayer1);
+applyMove(moves['Idle'], divPlayer2);
 
 
 function player1Attack1() {
@@ -167,6 +167,8 @@ function player2Attack3() {
 
 function playScene(actions) {
   if (actions.length === 0) {
+    document.getElementById('win-message')?.classList.remove('hidden');
+    document.getElementById('new-fight-button')?.classList.remove('hidden');
     return;
   }
 
@@ -207,25 +209,6 @@ playScene([
     ['<%= action[0] %>', '<%= action[1]%>'],
   <% end %>
 ]);
-
-// Show victory message with delays when opponent is defeated
-<% if @fight.remaining_opponent_health <= 0 %>
-  // Show "You win!" message after 1.5 seconds (to allow death animation to play)
-  setTimeout(() => {
-    const winMessage = document.getElementById('win-message');
-    if (winMessage) {
-      winMessage.classList.remove('hidden');
-    }
-  }, 2000);
-
-  // Show "Start New Fight" button after an additional 2.5 seconds
-  setTimeout(() => {
-    const newFightButton = document.getElementById('new-fight-button');
-    if (newFightButton) {
-      newFightButton.classList.remove('hidden');
-    }
-  }, 4000);
-<% end %>
 
 // Auto-submit form after inactivity based on opponent speed
 // This allows the opponent to attack automatically when player is idle
